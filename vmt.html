@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vector Map Tile - Pendakian Gunung Sangar</title>
+  <link
+    href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"
+    rel="stylesheet"
+  />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    #map {
+      width: 100vw;
+      height: 100vh;
+    }
+    .info-panel {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 10;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      padding: 12px 14px;
+      max-width: 320px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .info-panel h1 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #38bdf8;
+    }
+    .info-panel code {
+      background: rgba(30, 41, 59, 0.9);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 12px;
+      color: #fde047;
+    }
+  </style>
+</head>
+<body>
+  <div class="info-panel">
+    <h1>VMT Pendakian Gunung Sangar</h1>
+    <p>Sumber: <code>Pendakian_Nanda.csv</code></p>
+    <p>Piramid Tile: <code>tiles/{z}/{x}/{y}.pbf</code> (z13–z18)</p>
+    <p id="zoom-info">Zoom: 15.0</p>
+  </div>
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script>
+    const baseUrl = window.location.href.replace(/\/[^/]*$/, "");
+
+    const map = new maplibregl.Map({
+      container: "map",
+      center: [107.63695, -7.10189],
+      zoom: 15,
+      minZoom: 12,
+      maxZoom: 19,
+      style: {
+        version: 8,
+        sources: {
+          osm: {
+            type: "raster",
+            tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+            tileSize: 256,
+            attribution: "&copy; OpenStreetMap contributors",
+          },
+          vmt_pendakian: {
+            type: "vector",
+            tiles: [`${baseUrl}/tiles/{z}/{x}/{y}.pbf`],
+            minzoom: 13,
+            maxzoom: 18,
+          },
+        },
+        layers: [
+          {
+            id: "osm-base",
+            type: "raster",
+            source: "osm",
+          },
+          {
+            id: "pendakian-track",
+            type: "line",
+            source: "vmt_pendakian",
+            "source-layer": "geojson_layer",
+            filter: ["==", ["geometry-type"], "LineString"],
+            paint: {
+              "line-color": "#ef4444",
+              "line-width": 4,
+              "line-opacity": 0.9,
+            },
+          },
+          {
+            id: "pendakian-waypoint",
+            type: "circle",
+            source: "vmt_pendakian",
+            "source-layer": "geojson_layer",
+            filter: ["==", ["geometry-type"], "Point"],
+            paint: {
+              "circle-radius": 6,
+              "circle-color": "#facc15",
+              "circle-stroke-width": 2,
+              "circle-stroke-color": "#0f172a",
+            },
+          },
+        ],
+      },
+    });
+
+    map.addControl(new maplibregl.NavigationControl(), "top-right");
+
+    map.on("zoom", () => {
+      document.getElementById("zoom-info").textContent =
+        `Zoom: ${map.getZoom().toFixed(2)}`;
+    });
+
+    map.on("click", "pendakian-waypoint", (e) => {
+      const props = e.features[0].properties;
+      const elev = props.elevation_m
+        ? `${Number(props.elevation_m).toFixed(1)} mdpl`
+        : "-";
+      new maplibregl.Popup()
+        .setLngLat(e.lngLat)
+        .setHTML(
+          `<div style="color:#0f172a;font-size:13px;">
+            <strong>${props.label || "Waypoint"}</strong><br/>
+            Elevasi: ${elev}
+          </div>`
+        )
+        .addTo(map);
+    });
+
+    map.on("mouseenter", "pendakian-waypoint", () => {
+      map.getCanvas().style.cursor = "pointer";
+    });
+    map.on("mouseleave", "pendakian-waypoint", () => {
+      map.getCanvas().style.cursor = "";
+    });
+  </script>
+</body>
+</html>

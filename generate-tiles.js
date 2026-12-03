@@ -4,11 +4,96 @@ const geojsonvtModule = require("geojson-vt");
 const geojsonvt = geojsonvtModule.default || geojsonvtModule;
 const vtPbf = require("vt-pbf");
 
-const INPUT_FILE = process.argv[2] || "Tugas3_NandaSR_2.geojson";
+const INPUT_FILE = process.argv[2] || "Pendakian_Nanda.csv";
 const OUTPUT_DIR = process.argv[3] || "tiles";
-const MIN_ZOOM = parseInt(process.argv[4] ?? "14", 10);
+const MIN_ZOOM = parseInt(process.argv[4] ?? "13", 10);
 const MAX_ZOOM = parseInt(process.argv[5] ?? "18", 10);
 const LAYER_NAME = process.argv[6] || "geojson_layer";
+
+/**
+ * Parse satu baris CSV dengan dukungan tanda kutip ganda.
+ */
+function parseCsvLine(line) {
+  const result = [];
+  let current = "";
+  let inQuotes = false;
+
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQuotes && line[i + 1] === '"') {
+        current += '"';
+        i++;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (ch === "," && !inQuotes) {
+      result.push(current);
+      current = "";
+    } else {
+      current += ch;
+    }
+  }
+  result.push(current);
+  return result;
+}
+
+/**
+ * Konversi file CSV pendakian menjadi GeoJSON FeatureCollection
+ * (track -> LineString, waypoint -> Point).
+ */
+function csvToGeoJson(csvText) {
+  const lines = csvText.split(/\r?\n/).filter((l) => l.trim().length > 0);
+  if (lines.length < 2) {
+    return { type: "FeatureCollection", features: [] };
+  }
+
+  const headers = parseCsvLine(lines[0]);
+  const idx = Object.fromEntries(headers.map((h, i) => [h.trim(), i]));
+
+  const trackCoords = [];
+  const features = [];
+
+  for (let i = 1; i < lines.length; i++) {
+    const cols = parseCsvLine(lines[i]);
+    const lat = parseFloat(cols[idx.latitude]);
+    const lng = parseFloat(cols[idx.longitude]);
+    if (Number.isNaN(lat) || Number.isNaN(lng)) continue;
+
+    const recordType = (cols[idx.record_type] || "").trim().toLowerCase();
+    const label = (cols[idx.label] || "").trim();
+    const elevation = parseFloat(cols[idx.elevation_m]);
+    const timeIso = (cols[idx.time_iso] || "").trim();
+
+    if (recordType === "waypoint") {
+      features.push({
+        type: "Feature",
+        geometry: { type: "Point", coordinates: [lng, lat] },
+        properties: {
+          record_type: "waypoint",
+          label: label || "Waypoint",
+          elevation_m: Number.isNaN(elevation) ? null : elevation,
+          time_iso: timeIso,
+        },
+      });
+    } else {
+      trackCoords.push([lng, lat]);
+    }
+  }
+
+  if (trackCoords.length >= 2) {
+    features.unshift({
+      type: "Feature",
+      geometry: { type: "LineString", coordinates: trackCoords },
+      properties: {
+        record_type: "track",
+        label: "Jalur Pendakian",
+      },
+    });
+  }
+
+  return { type: "FeatureCollection", features };
+}
 
 /**
  * Hitung bounding box [minLng, minLat, maxLng, maxLat] dari seluruh fitur GeoJSON.
@@ -62,7 +147,13 @@ function main() {
   }
 
   const raw = fs.readFileSync(INPUT_FILE, "utf8");
-  const geojson = JSON.parse(raw);
+  const geojson = INPUT_FILE.toLowerCase().endsWith(".csv")
+    ? csvToGeoJson(raw)
+    : JSON.parse(raw);
+
+  if (fs.existsSync(OUTPUT_DIR)) {
+    fs.rmSync(OUTPUT_DIR, { recursive: true, force: true });
+  }
 
   const [minLng, minLat, maxLng, maxLat] = getBoundingBox(geojson);
   console.log(`Input      : ${INPUT_FILE}`);
