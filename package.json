@@ -1,0 +1,28 @@
+{
+  "name": "geojson",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KucingNanda/GeoJSON.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/KucingNanda/GeoJSON/issues"
+  },
+  "homepage": "https://github.com/KucingNanda/GeoJSON#readme",
+  "dependencies": {
+    "geojson-vt": "^5.0.4",
+    "vt-pbf": "^3.1.3"
+  }
+}
