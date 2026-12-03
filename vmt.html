@@ -98,8 +98,11 @@
       container: "map",
       center: [107.63695, -7.10189],
       zoom: 15,
+      pitch: 60,
+      bearing: -20,
       minZoom: 12,
       maxZoom: 19,
+      maxPitch: 85,
       style: {
         version: 8,
         sources: {
@@ -109,12 +112,25 @@
             tileSize: 256,
             attribution: "&copy; OpenStreetMap contributors",
           },
+          terrain_dem: {
+            type: "raster-dem",
+            tiles: [
+              "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+            ],
+            encoding: "terrarium",
+            tileSize: 256,
+            maxzoom: 15,
+          },
           vmt_pendakian: {
             type: "vector",
             tiles: [`${baseUrl}/tiles/{z}/{x}/{y}.pbf`],
             minzoom: 13,
             maxzoom: 18,
           },
+        },
+        terrain: {
+          source: "terrain_dem",
+          exaggeration: 1.5,
         },
         layers: [
           {
