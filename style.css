@@ -89,3 +89,32 @@ body {
     padding: 10px 12px 12px;
   }
 }
+
+
+.nav-switch {
+  display: inline-flex;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.nav-switch-item {
+  text-decoration: none;
+  color: #cbd5e1;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav-switch-item:hover {
+  color: #ffffff;
+}
+
+.nav-switch-item.active {
+  background: #38bdf8;
+  color: #0f172a;
+}

@@ -50,10 +50,39 @@
       font-size: 12px;
       color: #fde047;
     }
+    .nav-switch {
+      display: inline-flex;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+    .nav-switch-item {
+      text-decoration: none;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-switch-item:hover {
+      color: #ffffff;
+    }
+    .nav-switch-item.active {
+      background: #38bdf8;
+      color: #0f172a;
+    }
   </style>
 </head>
 <body>
   <div class="info-panel">
+    <nav class="nav-switch" aria-label="Navigasi Halaman">
+      <a href="index.html" class="nav-switch-item">Peta Rute</a>
+      <a href="vmt.html" class="nav-switch-item active">Vector Map Tile</a>
+    </nav>
     <h1>VMT Pendakian Gunung Sangar</h1>
     <p>Sumber: <code>Pendakian_Nanda.csv</code></p>
     <p>Piramid Tile: <code>tiles/{z}/{x}/{y}.pbf</code> (z13–z18)</p>
