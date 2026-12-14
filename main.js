@@ -38,7 +38,9 @@ function renderGeoJSON(geojsonData) {
     onEachFeature: function (feature, layer) {
       const props = feature.properties || {};
       const nama = props.Nama || (feature.geometry && feature.geometry.type === "LineString" ? "Polyline Rute" : "Objek Peta");
-      layer.bindPopup("<strong>" + nama + "</strong>");
+      const popupEl = document.createElement("strong");
+      popupEl.textContent = nama;
+      layer.bindPopup(popupEl);
     }
   }).addTo(map);
 
@@ -58,7 +60,7 @@ function onGeoJSONLoaded(result) {
   }
 }
 
-// 5. Muat data Tugas3_NandaSR.geojson menggunakan CrootJS
+// 5. Muat data Tugas3_NandaSR_2.geojson menggunakan CrootJS
 const geojsonUrl = "./Tugas3_NandaSR_2.geojson";
 
 getJSON(geojsonUrl, onGeoJSONLoaded);
