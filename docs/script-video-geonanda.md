@@ -41,8 +41,8 @@
   1. Buka `GeoNanda/.github/workflows/release.yml`, sorot tiap tahapan (`steps`):
      - **Baris 3–10**: Trigger `on: push` ke branch `main` dan `permissions: contents: write`.
      - **Baris 27–57**: Step `Determine next semantic version tag` (logika increment `v1.0.0` → `v1.0.1` dan perhitungan `VERSION_CODE`).
-     - **Baris 59–123**: Setup JDK 17, Android SDK, Gradle 8.7, pembuatan/pembacaan keystore `keytool`, dan `gradle assembleRelease` yang menghasilkan `geonanda-vX.X.X.apk`.
-     - **Baris 125–141**: Push Git Tag baru dan upload APK menggunakan `softprops/action-gh-release@v2`.
+     - **Baris 59–133**: Setup JDK 17, konfigurasi Android SDK bawaan runner (`ANDROID_HOME` & `local.properties`), Gradle 8.7, pembuatan/pembacaan keystore `keytool`, dan `gradle assembleRelease` yang menghasilkan `geonanda-vX.X.X.apk`.
+     - **Baris 134–150**: Push Git Tag baru dan upload APK menggunakan `softprops/action-gh-release@v2`.
   2. Beralih ke browser: tunjukkan tab **Actions** dan halaman **Releases** di `https://github.com/KucingNanda/GeoNanda/releases` yang sudah berisi rilis APK hasil workflow tersebut.
 - **Narasi**:
   > "Berikutnya kita lihat cara kerja otomatisasi CI/CD pada `.github/workflows/release.yml`. Workflow ini berjalan otomatis setiap ada `push` ke branch `main` dengan izin `contents: write`.
