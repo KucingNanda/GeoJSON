@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kucingnanda.github.io/GeoJSON/sitemap.xml

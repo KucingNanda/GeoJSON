@@ -6,6 +6,7 @@ Repositori ini didedikasikan untuk kumpulan tugas mata kuliah **Sistem Informasi
 
 - **Peta Rute Perjalanan (Kost → Kampus ULBI)**: [https://kucingnanda.github.io/GeoJSON/](https://kucingnanda.github.io/GeoJSON/)
 - **Vector Map Tile 3D (Pendakian Gunung Sangar)**: [https://kucingnanda.github.io/GeoJSON/vmt.html](https://kucingnanda.github.io/GeoJSON/vmt.html)
+- **Landing Page Aplikasi Android GeoNanda**: [https://kucingnanda.github.io/GeoJSON/app.html](https://kucingnanda.github.io/GeoJSON/app.html)
 
 ---
 
@@ -22,6 +23,11 @@ Implementasi pembuatan dan penyajian Vector Tile statis tanpa backend khusus:
 - Memotong data spasial ke dalam format Protobuf Vector Tile (`.pbf`) pada rentang zoom **z13–z18** menggunakan `geojson-vt` dan `vt-pbf` (`generate-tiles.js`).
 - Menampilkan jalur pendakian dan popup elevasi waypoint di atas kontur **3D Terrain DEM** dengan **MapLibre GL JS 4.7.1**.
 
+### 3. Landing Page Aplikasi Android GeoNanda (`app.html`)
+Halaman promosi dan unduhan paket `.apk` untuk aplikasi Android **GeoNanda** ([`KucingNanda/GeoNanda`](https://github.com/KucingNanda/GeoNanda)):
+- Dibangun menggunakan **CrootJS** sesuai konvensi ES Module terpisah (`app.html`, `app.css`, `app.js`) lengkap dengan meta tag Open Graph, `robots.txt`, dan `sitemap.xml`.
+- Memanggil GitHub Releases API secara otomatis menggunakan `getJSON` CrootJS agar tombol unduh langsung mengarah ke file `geonanda-vX.X.X.apk` terbaru hasil build GitHub Actions.
+
 ---
 
 ## Struktur Proyek
@@ -34,6 +40,11 @@ GeoJSON/
 ├── vmt.html                    # Halaman Vector Map Tile 3D (MapLibre GL)
 ├── vmt.css                     # Styling halaman VMT 3D
 ├── vmt.js                      # Modul ES konfigurasi MapLibre, 3D terrain, & layer VMT
+├── app.html                    # Landing Page Aplikasi Android GeoNanda (CrootJS)
+├── app.css                     # Styling Landing Page Aplikasi Android
+├── app.js                      # Modul ES integrasi GitHub Releases API & preview interaktif
+├── robots.txt                  # Konfigurasi crawler SEO GitHub Pages
+├── sitemap.xml                 # Peta situs halaman WebGIS & Landing Page
 ├── generate-tiles.js           # Script CLI Node.js generator piramid tile .pbf
 ├── tiles/                      # Output piramid Vector Tile: tiles/{z}/{x}/{y}.pbf (z13-z18)
 ├── Pendakian_Nanda.csv         # Dataset rekaman GPS pendakian Gunung Sangar

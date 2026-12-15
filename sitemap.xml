@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://kucingnanda.github.io/GeoJSON/</loc>
+    <priority>1.00</priority>
+  </url>
+  <url>
+    <loc>https://kucingnanda.github.io/GeoJSON/vmt.html</loc>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://kucingnanda.github.io/GeoJSON/app.html</loc>
+    <priority>0.95</priority>
+  </url>
+</urlset>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoNanda Android — Aplikasi SIG MapLibre Native</title>
+
+  <meta name="description" content="GeoNanda: Aplikasi Android Sistem Informasi Geografis (SIG) berbasis MapLibre Native SDK untuk visualisasi Peta Rute ULBI & Vector Map Tile Pendakian Gunung Sangar." />
+  <meta name="keywords" content="GeoNanda, SIG, GIS, MapLibre Native, Android APK, CrootJS, GeoJSON, Vector Map Tile, ULBI, Gunung Sangar" />
+
+  <!-- Open Graph / WhatsApp Share Preview -->
+  <meta property="og:title" content="GeoNanda — Aplikasi Android SIG MapLibre Native" />
+  <meta property="og:description" content="Jelajahi Peta Rute Kampus ULBI (GeoJSON) dan Jalur Pendakian Gunung Sangar (Vector Map Tile .pbf) langsung di perangkat Android." />
+  <meta property="og:url" content="https://kucingnanda.github.io/GeoJSON/app.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://maplibre.org/img/maplibre-logos/maplibre-logo-big.svg" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GeoNanda — Aplikasi Android SIG MapLibre Native" />
+  <meta name="twitter:description" content="Unduh APK rilis terbaru GeoNanda dengan dukungan MapLibre Native Android & CI/CD Auto-Release." />
+
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">SIG</span>
+        <div>
+          <span class="brand-name">GeoNanda</span>
+          <span class="brand-tag">MapLibre Android</span>
+        </div>
+      </div>
+      <nav class="nav-switch" aria-label="Navigasi Halaman">
+        <a href="index.html" class="nav-switch-item">Peta Rute</a>
+        <a href="vmt.html" class="nav-switch-item">Vector Map Tile</a>
+        <a href="app.html" class="nav-switch-item active">Aplikasi Android</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="release-pill">
+            <span class="status-dot" id="release-dot"></span>
+            <span id="release-badge">Memeriksa rilis APK terbaru...</span>
+          </div>
+
+          <h1 class="hero-title">
+            Peta Spasial GeoJSON &amp; Vector Tile dalam Genggaman Android
+          </h1>
+
+          <p class="hero-desc">
+            <strong>GeoNanda</strong> adalah aplikasi Android native berbasis
+            <strong>MapLibre Native SDK</strong> yang mengintegrasikan data
+            geospasial Peta Rute Kampus ULBI dan piramid Vector Map Tile
+            (<code>.pbf</code>) Pendakian Gunung Sangar.
+          </p>
+
+          <div class="cta-group">
+            <a
+              id="btn-download-apk"
+              class="btn btn-primary"
+              href="https://github.com/KucingNanda/GeoNanda/releases"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Unduh APK Android
+            </a>
+            <a
+              id="btn-repo"
+              class="btn btn-secondary"
+              href="https://github.com/KucingNanda/GeoNanda"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Lihat Source Code &amp; Workflow
+            </a>
+          </div>
+
+          <div class="release-meta" id="release-meta">
+            <span>Versi: <strong id="meta-version">v1.0.0</strong></span>
+            <span>Ukuran: <strong id="meta-size">APK Universal</strong></span>
+            <span>Update: <strong id="meta-date">GitHub Releases</strong></span>
+          </div>
+        </div>
+
+        <div class="hero-preview">
+          <div class="phone-frame">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="phone-header">
+                <div>
+                  <div class="phone-app-title">GeoNanda SIG</div>
+                  <div class="phone-app-sub" id="preview-subtitle">
+                    Mode: VMT Gunung Sangar (z13–z18)
+                  </div>
+                </div>
+                <span class="phone-zoom-chip" id="preview-zoom">z15.0</span>
+              </div>
+
+              <div class="phone-tabs">
+                <button type="button" class="phone-tab active" data-mode="vmt">
+                  VMT Sangar
+                </button>
+                <button type="button" class="phone-tab" data-mode="rute">
+                  Rute ULBI
+                </button>
+              </div>
+
+              <div class="phone-map-canvas" id="preview-canvas">
+                <svg
+                  class="map-svg"
+                  viewBox="0 0 300 320"
+                  role="img"
+                  aria-label="Ilustrasi tampilan peta di aplikasi Android GeoNanda"
+                >
+                  <defs>
+                    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+                      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#1e293b" stroke-width="1" />
+                    </pattern>
+                  </defs>
+                  <rect width="300" height="320" fill="#0f172a" />
+                  <rect width="300" height="320" fill="url(#grid)" />
+
+                  <!-- Kontur / Poligon -->
+                  <polygon
+                    id="svg-poly"
+                    points="60,250 120,190 190,150 245,80 265,130 215,240"
+                    fill="rgba(56, 189, 248, 0.12)"
+                    stroke="#334155"
+                    stroke-width="1.5"
+                  />
+
+                  <!-- Jalur Utama -->
+                  <polyline
+                    id="svg-route"
+                    points="55,260 95,225 125,205 150,170 185,145 215,105 240,75"
+                    fill="none"
+                    stroke="#ef4444"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+
+                  <!-- Titik Waypoint / Marker -->
+                  <circle cx="55" cy="260" r="7" fill="#facc15" stroke="#0f172a" stroke-width="2" />
+                  <circle cx="150" cy="170" r="7" fill="#facc15" stroke="#0f172a" stroke-width="2" />
+                  <circle cx="240" cy="75" r="8" fill="#22c55e" stroke="#0f172a" stroke-width="2" />
+                </svg>
+
+                <div class="phone-bottom-card">
+                  <div class="card-label" id="preview-poi-title">Pos 2 Gunung Sangar</div>
+                  <div class="card-detail" id="preview-poi-desc">
+                    Elevasi: 1419.9 mdpl &bull; Source: tiles/{z}/{x}/{y}.pbf
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="container">
+        <h2 class="section-title">Arsitektur &amp; Fitur Unggulan</h2>
+        <p class="section-subtitle">
+          Terhubung langsung dengan server statis GeoJSON dan Vector Map Tile tugas SIG.
+        </p>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon">01</div>
+            <h3>MapLibre Native Android</h3>
+            <p>
+              Merender peta vektor dan raster secara mulus menggunakan engine native
+              <code>org.maplibre.gl:android-sdk</code> dengan akselerasi grafis perangkat.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">02</div>
+            <h3>Dual Map Layer (GeoJSON &amp; VMT)</h3>
+            <p>
+              Berpindah instan antara <strong>Peta Rute Kost &rarr; Kampus ULBI</strong>
+              dan <strong>Vector Map Tile (z13–z18) Pendakian Gunung Sangar</strong>.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">03</div>
+            <h3>Inspeksi Objek &amp; Elevasi</h3>
+            <p>
+              Ketuk titik lokasi, bangunan, atau waypoint pendakian pada peta untuk
+              melihat nama objek serta ketinggian (mdpl) melalui <code>queryRenderedFeatures</code>.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">04</div>
+            <h3>CI/CD Auto-Tag &amp; Release APK</h3>
+            <p>
+              Setiap <code>git push</code> pada repositori Android otomatis menaikkan
+              versi semantik (<code>v1.0.x</code>), mem-build Gradle, menandatangani,
+              dan merilis paket <code>.apk</code>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="specs-section">
+      <div class="container specs-grid">
+        <div class="spec-box">
+          <h2>Cara Instalasi APK</h2>
+          <ol class="step-list">
+            <li>
+              Klik tombol <strong>Unduh APK Android</strong> di bagian atas halaman ini
+              untuk mengunduh file <code>geonanda-vX.X.X.apk</code> dari GitHub Releases.
+            </li>
+            <li>
+              Buka file APK di ponsel Android Anda (izinkan instalasi dari browser/file
+              manager bila diminta oleh Android).
+            </li>
+            <li>
+              Pastikan koneksi internet aktif agar aplikasi dapat memuat base tile OSM,
+              data GeoJSON ULBI, dan piramid VMT Gunung Sangar.
+            </li>
+          </ol>
+        </div>
+
+        <div class="spec-box">
+          <h2>Spesifikasi Teknis &amp; Catatan Rilis</h2>
+          <dl class="spec-list">
+            <div class="spec-row">
+              <dt>Package ID</dt>
+              <dd><code>com.kucingnanda.geonanda</code></dd>
+            </div>
+            <div class="spec-row">
+              <dt>Minimum OS</dt>
+              <dd>Android 7.0 Nougat (API 24+)</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Map Engine</dt>
+              <dd>MapLibre Native Android SDK 11.12.0</dd>
+            </div>
+            <div class="spec-row">
+              <dt>CI/CD Pipeline</dt>
+              <dd>GitHub Actions (<code>release.yml</code>)</dd>
+            </div>
+          </dl>
+          <p class="release-notes" id="release-notes">
+            Catatan rilis otomatis akan tampil di sini setelah rilis pertama dipublikasikan di GitHub Releases.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Tugas Mata Kuliah Sistem Informasi Geografis (SIG) &mdash; Nanda SR</p>
+      <p>Dibangun dengan <strong>CrootJS</strong> &amp; <strong>MapLibre Native</strong></p>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
